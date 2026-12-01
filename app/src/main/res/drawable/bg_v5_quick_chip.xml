@@ -1,0 +1,11 @@
+<ripple xmlns:android="http://schemas.android.com/apk/res/android" android:color="@color/native_ripple">
+    <item>
+        <shape android:shape="rectangle">
+            <corners android:radius="@dimen/native_capsule_radius" />
+            <gradient android:angle="270"
+                android:startColor="@color/native_glass_top"
+                android:endColor="@color/native_glass_fallback" />
+            <stroke android:width="@dimen/native_hairline_width" android:color="@color/native_glass_edge" />
+        </shape>
+    </item>
+</ripple>

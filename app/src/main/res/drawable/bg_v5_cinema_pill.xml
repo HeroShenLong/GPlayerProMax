@@ -1,0 +1,9 @@
+<ripple xmlns:android="http://schemas.android.com/apk/res/android" android:color="#30FFFFFF">
+    <item>
+        <shape android:shape="rectangle">
+            <corners android:radius="999dp" />
+            <solid android:color="@color/native_cinema_hud_bg" />
+            <stroke android:width="0.75dp" android:color="@color/native_cinema_hud_rim" />
+        </shape>
+    </item>
+</ripple>

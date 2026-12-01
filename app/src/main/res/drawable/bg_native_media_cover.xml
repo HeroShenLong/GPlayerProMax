@@ -1,0 +1,4 @@
+<shape xmlns:android="http://schemas.android.com/apk/res/android">
+    <solid android:color="@color/native_well" />
+    <corners android:radius="@dimen/native_media_cover_radius" />
+</shape>

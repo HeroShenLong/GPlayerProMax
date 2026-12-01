@@ -1,0 +1,40 @@
+# Gradle & IDE
+.gradle/
+.kotlin/
+.idea/
+*.iml
+/local.properties
+.DS_Store
+Thumbs.db
+
+# Build outputs, APKs & signing secrets
+/build/
+/app/build/
+/pc-server/build/
+*.apk
+*.aab
+*.keystore
+*.jks
+*.p12
+*.pem
+keystore.properties
+.env
+
+# Large bundled AI ONNX weights (>100 MB exceeds GitHub file limit; see README to download)
+# Text dictionary (zh_t2s.tsv) and model configs remain tracked.
+app/src/main/assets/ai_models/**/*.onnx
+app/src/main/assets/ai_models/**/tokenizer.json
+
+# PC Server local virtualenvs, Vulkan/LLM runtimes, downloaded models & FFmpeg binaries
+pc-server/.ai-venv/
+pc-server/.ai-models/
+pc-server/.ai-vulkan/
+pc-server/.ai-llm/
+pc-server/__pycache__/
+pc-server/*.pyc
+pc-server/tools/*.exe
+pc-server/tools/*.dll
+pc-server/dist/
+
+# Internal snapshot doc
+源码交接.md

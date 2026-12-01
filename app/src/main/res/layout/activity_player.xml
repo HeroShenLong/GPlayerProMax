@@ -1,0 +1,429 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout
+    android:id="@+id/playerRoot"
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:background="#000000"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:keepScreenOn="true">
+
+    <com.gaorfan.gplayerpromax.AmbientGlowView
+        android:id="@+id/ambientGlowView"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:visibility="gone" />
+
+    <androidx.media3.ui.PlayerView
+        android:id="@+id/playerView"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        app:resize_mode="zoom"
+        app:shutter_background_color="@android:color/transparent"
+        app:surface_type="texture_view"
+        app:use_controller="false" />
+
+    <org.videolan.libvlc.util.VLCVideoLayout
+        android:id="@+id/vlcVideoLayout"
+        android:visibility="gone"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent" />
+
+    <View
+        android:id="@+id/cinemaColorFilterOverlay"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:clickable="false"
+        android:focusable="false"
+        android:visibility="gone" />
+
+    <View
+        android:id="@+id/videoTouchSurface"
+        android:background="@android:color/transparent"
+        android:focusable="true"
+        android:clickable="true"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent" />
+
+    <com.gaorfan.gplayerpromax.AiSubtitleOverlayView
+        android:id="@+id/aiSubtitleOverlay"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent" />
+
+    <com.gaorfan.gplayerpromax.PlayerGestureOverlay
+        android:id="@+id/playerGestureOverlay"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent" />
+
+    <LinearLayout
+        android:id="@+id/bufferingOverlay"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center"
+        android:background="@drawable/bg_v5_cinema_pill"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingStart="16dp"
+        android:paddingTop="10dp"
+        android:paddingEnd="18dp"
+        android:paddingBottom="10dp"
+        android:visibility="gone">
+
+        <ProgressBar
+            android:layout_width="20dp"
+            android:layout_height="20dp"
+            android:indeterminate="true"
+            android:indeterminateTint="@color/native_playhead_dark" />
+
+        <TextView
+            android:id="@+id/bufferingLabel"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="10dp"
+            android:fontFamily="sans-serif-medium"
+            android:text="正在缓冲…"
+            android:textColor="@color/native_cinema_ink"
+            android:textSize="13sp" />
+    </LinearLayout>
+
+    <ProgressBar
+        android:id="@+id/miniSeekBar"
+        android:layout_gravity="bottom"
+        android:visibility="gone"
+        android:layout_width="match_parent"
+        android:layout_height="3dp"
+        android:maxHeight="3dp"
+        android:max="1000"
+        android:progress="0"
+        android:indeterminate="false"
+        android:progressDrawable="@drawable/bg_seek_mini_progress"
+        android:minHeight="3dp"
+        style="?android:attr/progressBarStyleHorizontal" />
+
+    <LinearLayout
+        android:id="@+id/topControls"
+        android:gravity="center_vertical"
+        android:layout_gravity="top|start"
+        android:orientation="horizontal"
+        android:background="@drawable/bg_player_glass_pill"
+        android:layout_width="wrap_content"
+        android:layout_height="42dp"
+        android:layout_marginTop="18dp"
+        android:paddingStart="8dp"
+        android:paddingEnd="12dp"
+        android:layout_marginStart="32dp">
+
+        <ImageButton
+            android:id="@+id/backButton"
+            android:background="@drawable/bg_player_icon_soft"
+            android:padding="8dp"
+            android:layout_width="32dp"
+            android:layout_height="32dp"
+            android:src="@drawable/ic_back"
+            android:contentDescription="返回" />
+
+        <LinearLayout
+            android:orientation="vertical"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="8dp">
+
+            <TextView
+                android:id="@+id/videoTitleText"
+                android:textSize="12sp"
+                android:textStyle="bold"
+                android:textColor="#ffffff"
+                android:ellipsize="end"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:maxWidth="250dp"
+                android:maxLines="1" />
+
+            <TextView
+                android:id="@+id/albumTitleText"
+                android:textSize="9sp"
+                android:textColor="#b8c4d8"
+                android:ellipsize="end"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:maxWidth="250dp"
+                android:maxLines="1" />
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/randomHistoryButton"
+            android:textSize="11sp"
+            android:textStyle="bold"
+            android:textColor="#ffffff"
+            android:gravity="center"
+            android:background="@drawable/bg_player_micro_button"
+            android:layout_width="54dp"
+            android:layout_height="30dp"
+            android:text="排除"
+            android:layout_marginStart="8dp" />
+    </LinearLayout>
+
+    <ImageButton
+        android:id="@+id/lockButton"
+        android:layout_gravity="center_vertical|start"
+        android:background="@drawable/bg_player_favorite_button_ripple"
+        android:focusable="true"
+        android:visibility="gone"
+        android:clickable="true"
+        android:layout_width="48dp"
+        android:layout_height="48dp"
+        android:contentDescription="锁定播放手势"
+        android:padding="12dp"
+        android:src="@drawable/ic_lock_open"
+        android:layout_marginStart="24dp" />
+
+    <TextView
+        android:id="@+id/favoriteButton"
+        android:textSize="25sp"
+        android:textStyle="bold"
+        android:textColor="#ffffff"
+        android:gravity="center"
+        android:layout_gravity="center_vertical|end"
+        android:background="@drawable/bg_player_favorite_button_ripple"
+        android:focusable="true"
+        android:visibility="gone"
+        android:clickable="true"
+        android:layout_width="48dp"
+        android:layout_height="48dp"
+        android:text="♡"
+        android:layout_marginEnd="24dp" />
+
+    <TextView
+        android:id="@+id/decoderModeButton"
+        android:textSize="11sp"
+        android:textStyle="bold"
+        android:textColor="#ffffff"
+        android:gravity="center"
+        android:layout_gravity="top|end"
+        android:background="@drawable/bg_player_micro_button"
+        android:focusable="true"
+        android:visibility="gone"
+        android:clickable="true"
+        android:layout_width="58dp"
+        android:layout_height="32dp"
+        android:layout_marginTop="18dp"
+        android:text="硬解"
+        android:layout_marginEnd="32dp" />
+
+    <TextView
+        android:id="@+id/seekModeButton"
+        android:textSize="10sp"
+        android:textStyle="bold"
+        android:textColor="#ffffff"
+        android:gravity="center"
+        android:layout_gravity="top|end"
+        android:background="@drawable/bg_player_micro_button"
+        android:focusable="true"
+        android:visibility="gone"
+        android:clickable="true"
+        android:layout_width="72dp"
+        android:layout_height="32dp"
+        android:layout_marginTop="58dp"
+        android:text="拖动·中"
+        android:layout_marginEnd="32dp" />
+
+    <ImageButton
+        android:id="@+id/playerToolsButton"
+        android:layout_width="38dp"
+        android:layout_height="32dp"
+        android:layout_gravity="top|end"
+        android:layout_marginEnd="110dp"
+        android:layout_marginTop="58dp"
+        android:background="@drawable/bg_player_micro_button"
+        android:contentDescription="播放工具"
+        android:padding="8dp"
+        android:src="@drawable/ic_more"
+        android:tint="#FFFFFF"
+        android:visibility="gone" />
+
+    <LinearLayout
+        android:id="@+id/bottomControls"
+        android:gravity="center_vertical"
+        android:layout_gravity="bottom"
+        android:orientation="vertical"
+        android:background="@drawable/bg_player_control_capsule"
+        android:paddingTop="8dp"
+        android:paddingBottom="10dp"
+        android:clipChildren="false"
+        android:clipToPadding="false"
+        android:layout_width="match_parent"
+        android:layout_height="80dp"
+        android:layout_marginBottom="18dp"
+        android:paddingStart="12dp"
+        android:paddingEnd="12dp"
+        android:layout_marginStart="32dp"
+        android:layout_marginEnd="32dp">
+
+        <SeekBar
+            android:id="@+id/seekBar"
+            android:contentDescription="播放进度"
+            android:layout_width="match_parent"
+            android:layout_height="22dp"
+            android:max="1000"
+            android:paddingStart="0dp"
+            android:paddingEnd="0dp" />
+
+        <LinearLayout
+            android:id="@+id/controlRow"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:layout_width="match_parent"
+            android:layout_height="38dp">
+
+            <ImageButton
+                android:id="@+id/playPauseButton"
+                android:background="@drawable/bg_player_round_button_v14"
+                android:padding="9dp"
+                android:layout_width="34dp"
+                android:layout_height="34dp"
+                android:src="@drawable/ic_pause"
+                android:contentDescription="播放暂停" />
+
+            <TextView
+                android:id="@+id/currentTimeText"
+                android:maxLines="1"
+                android:ellipsize="end"
+                android:textSize="11sp"
+                android:textStyle="bold"
+                android:textColor="#ffffff"
+                android:layout_width="48dp"
+                android:layout_height="wrap_content"
+                android:text="00:00"
+                android:layout_marginStart="10dp" />
+
+            <TextView
+                android:id="@+id/durationText"
+                android:maxLines="1"
+                android:ellipsize="end"
+                android:textSize="11sp"
+                android:textStyle="bold"
+                android:textColor="#dde8f8"
+                android:gravity="end"
+                android:layout_width="48dp"
+                android:layout_height="wrap_content"
+                android:text="00:00" />
+
+            <Space
+                android:layout_width="0dp"
+                android:layout_height="1dp"
+                android:layout_weight="1" />
+
+            <TextView
+                android:id="@+id/playOrderButton"
+                android:textSize="11sp"
+                android:textStyle="bold"
+                android:textColor="#ffffff"
+                android:gravity="center"
+                android:background="@drawable/bg_player_micro_button"
+                android:layout_width="54dp"
+                android:layout_height="28dp"
+                android:text="顺序"
+                android:layout_marginEnd="8dp" />
+
+            <TextView
+                android:id="@+id/speedButton"
+                android:textSize="11sp"
+                android:textStyle="bold"
+                android:textColor="#ffffff"
+                android:gravity="center"
+                android:background="@drawable/bg_player_micro_button"
+                android:layout_width="54dp"
+                android:layout_height="28dp"
+                android:text="1.0x"
+                android:layout_marginEnd="8dp" />
+
+            <TextView
+                android:id="@+id/resizeButton"
+                android:textSize="11sp"
+                android:textStyle="bold"
+                android:textColor="#ffffff"
+                android:gravity="center"
+                android:background="@drawable/bg_player_micro_button"
+                android:layout_width="54dp"
+                android:layout_height="28dp"
+                android:text="填满" />
+
+            <TextView
+                android:id="@+id/playerOrientationToggleButton"
+                android:textSize="11sp"
+                android:textStyle="bold"
+                android:textColor="#ffffff"
+                android:gravity="center"
+                android:background="@drawable/bg_player_micro_button"
+                android:layout_width="54dp"
+                android:layout_height="28dp"
+                android:text="横竖"
+                android:layout_marginStart="8dp" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <TextView
+        android:id="@+id/transformResetButton"
+        android:textSize="13sp"
+        android:textStyle="bold"
+        android:textColor="#ffffff"
+        android:gravity="center"
+        android:layout_gravity="bottom|center_horizontal"
+        android:background="@drawable/bg_player_micro_button"
+        android:visibility="gone"
+        android:layout_width="wrap_content"
+        android:layout_height="36dp"
+        android:layout_marginBottom="114dp"
+        android:text="恢复画面"
+        android:paddingStart="16dp"
+        android:paddingEnd="16dp" />
+
+    <LinearLayout
+        android:id="@+id/seekPreviewPanel"
+        android:layout_gravity="center"
+        android:orientation="vertical"
+        android:background="@drawable/bg_seek_preview_v14"
+        android:padding="8dp"
+        android:visibility="gone"
+        android:layout_width="244dp"
+        android:layout_height="164dp">
+
+        <com.gaorfan.gplayerpromax.RoundedImageView
+            android:id="@+id/seekPreviewImage"
+            android:background="@drawable/bg_thumbnail"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:src="@drawable/ic_video_placeholder"
+            android:scaleType="centerCrop"
+            android:layout_weight="1"
+            android:contentDescription="进度预览图" />
+
+        <TextView
+            android:id="@+id/seekPreviewTime"
+            android:textSize="13sp"
+            android:textStyle="bold"
+            android:textColor="#ffffff"
+            android:gravity="center"
+            android:layout_width="match_parent"
+            android:layout_height="30dp"
+            android:text="00:00" />
+    </LinearLayout>
+
+    <TextView
+        android:id="@+id/gestureHintText"
+        android:textSize="14sp"
+        android:textStyle="bold"
+        android:textColor="#ffffff"
+        android:gravity="center"
+        android:layout_gravity="top|center_horizontal"
+        android:background="@drawable/bg_gesture_hint"
+        android:paddingTop="8dp"
+        android:paddingBottom="8dp"
+        android:visibility="gone"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="84dp"
+        android:maxWidth="240dp"
+        android:paddingStart="12dp"
+        android:paddingEnd="12dp" />
+</FrameLayout>

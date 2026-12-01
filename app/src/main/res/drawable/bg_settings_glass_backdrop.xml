@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:drawable="@color/native_header_scrolled_bg" />
+    <item android:gravity="top|fill_horizontal" android:height="@dimen/native_atmosphere_height">
+        <shape>
+            <gradient
+                android:angle="270"
+                android:startColor="@color/native_mist_start"
+                android:endColor="@color/native_mist_end" />
+        </shape>
+    </item>
+    <item android:gravity="top|fill_horizontal" android:height="@dimen/native_atmosphere_height">
+        <shape>
+            <gradient
+                android:type="radial"
+                android:centerX="0.92"
+                android:centerY="0.258"
+                android:gradientRadius="@dimen/native_atmosphere_glow_radius"
+                android:startColor="@color/native_glow_start"
+                android:endColor="@color/native_glow_end" />
+        </shape>
+    </item>
+</layer-list>

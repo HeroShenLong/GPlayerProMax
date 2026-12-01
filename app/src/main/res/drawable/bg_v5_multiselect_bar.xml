@@ -1,0 +1,7 @@
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
+    <corners android:radius="24dp" />
+    <gradient android:angle="270"
+        android:startColor="@color/native_cinema_sheet_top"
+        android:endColor="@color/native_cinema_sheet_bottom" />
+    <stroke android:width="0.8dp" android:color="@color/native_cinema_sheet_rim" />
+</shape>

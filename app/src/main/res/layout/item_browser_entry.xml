@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/browserEntryCardRoot"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_margin="2.5dp"
+    android:background="@drawable/bg_v6_edge_card"
+    android:clickable="true"
+    android:clipChildren="true"
+    android:clipToOutline="true"
+    android:focusable="true"
+    android:foreground="?android:attr/selectableItemBackground"
+    android:orientation="vertical">
+
+    <com.gaorfan.gplayerpromax.ThumbnailFrame
+        android:id="@+id/thumbContainer"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@color/native_well"
+        android:clickable="false"
+        android:focusable="false">
+
+        <ImageView
+            android:id="@+id/entryThumbImage"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:clickable="false"
+            android:contentDescription="@null"
+            android:focusable="false"
+            android:scaleType="centerInside"
+            android:src="@drawable/ic_native_placeholder" />
+
+        <TextView
+            android:id="@+id/entryTypeText"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="top|end"
+            android:layout_margin="5dp"
+            android:background="@drawable/bg_v5_badge_duration"
+            android:clickable="false"
+            android:focusable="false"
+            android:fontFamily="sans-serif-medium"
+            android:gravity="center"
+            android:paddingHorizontal="6dp"
+            android:paddingVertical="1.5dp"
+            android:text="文件夹"
+            android:textColor="@color/native_playhead_dark"
+            android:textSize="9.5sp" />
+
+        <ProgressBar
+            android:id="@+id/watchedProgressBar"
+            style="?android:attr/progressBarStyleHorizontal"
+            android:layout_width="match_parent"
+            android:layout_height="3dp"
+            android:layout_gravity="bottom"
+            android:importantForAccessibility="no"
+            android:max="1000"
+            android:maxHeight="3dp"
+            android:minHeight="3dp"
+            android:progressDrawable="@drawable/bg_v5_card_progress"
+            android:visibility="gone" />
+    </com.gaorfan.gplayerpromax.ThumbnailFrame>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:paddingHorizontal="7dp"
+        android:paddingTop="5dp"
+        android:paddingBottom="6dp">
+
+        <TextView
+            android:id="@+id/entryNameText"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:clickable="false"
+            android:ellipsize="end"
+            android:focusable="false"
+            android:fontFamily="sans-serif-medium"
+            android:maxLines="1"
+            android:textColor="@color/text_primary"
+            android:textSize="12sp" />
+
+        <TextView
+            android:id="@+id/entryInfoText"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="2dp"
+            android:clickable="false"
+            android:ellipsize="end"
+            android:focusable="false"
+            android:fontFeatureSettings="tnum"
+            android:maxLines="1"
+            android:textColor="@color/text_secondary"
+            android:textSize="11sp" />
+    </LinearLayout>
+</LinearLayout>

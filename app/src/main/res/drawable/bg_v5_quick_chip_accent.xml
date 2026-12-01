@@ -1,0 +1,9 @@
+<ripple xmlns:android="http://schemas.android.com/apk/res/android" android:color="@color/native_ripple">
+    <item>
+        <shape android:shape="rectangle">
+            <corners android:radius="@dimen/native_capsule_radius" />
+            <solid android:color="@color/native_chip_active_bg" />
+            <stroke android:width="0.9dp" android:color="@color/native_chip_active_stroke" />
+        </shape>
+    </item>
+</ripple>

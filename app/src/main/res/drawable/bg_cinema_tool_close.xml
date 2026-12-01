@@ -1,0 +1,8 @@
+<ripple xmlns:android="http://schemas.android.com/apk/res/android" android:color="@color/native_cinema_pressed">
+    <item>
+        <shape>
+            <corners android:radius="@dimen/native_capsule_radius" />
+            <solid android:color="@color/native_cinema_well" />
+        </shape>
+    </item>
+</ripple>

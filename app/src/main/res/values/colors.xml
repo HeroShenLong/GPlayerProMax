@@ -1,0 +1,21 @@
+<resources>
+    <color name="bg">@color/native_canvas</color>
+    <color name="bg_alt">@color/native_well</color>
+    <color name="surface">@color/native_glass_fallback</color>
+    <color name="surface_alt">@color/native_well</color>
+    <color name="surface_soft">@color/native_well</color>
+    <color name="outline">@color/native_hairline</color>
+    <color name="text_primary">@color/native_ink</color>
+    <color name="text_secondary">@color/native_ink_secondary</color>
+    <color name="text_tertiary">@color/native_ink_quiet</color>
+    <color name="primary">@color/native_amber_text</color>
+    <color name="primary_dark">@color/native_amber</color>
+    <color name="primary_soft">@color/native_well</color>
+    <color name="success">@color/native_success</color>
+    <color name="black_70">#B3000000</color>
+    <color name="black_60">#99000000</color>
+    <color name="black_42">#6B000000</color>
+    <color name="white_10">#1AFFFFFF</color>
+    <color name="white_16">#29FFFFFF</color>
+    <color name="launcher_bg">#337DFF</color>
+</resources>

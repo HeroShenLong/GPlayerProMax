@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Layer 1: Translucent obsidian liquid glass -->
+    <item>
+        <shape android:shape="rectangle">
+            <corners android:radius="26dp" />
+            <gradient
+                android:angle="270"
+                android:startColor="@color/native_cinema_sheet_top"
+                android:endColor="@color/native_cinema_sheet_bottom" />
+        </shape>
+    </item>
+    <!-- Layer 2: Curved top specular refraction highlight -->
+    <item android:left="1dp" android:top="1dp" android:right="1dp" android:bottom="1dp">
+        <shape android:shape="rectangle">
+            <corners android:radius="25dp" />
+            <gradient
+                android:angle="270"
+                android:centerY="0.20"
+                android:startColor="#2CFFFFFF"
+                android:centerColor="#08FFFFFF"
+                android:endColor="#00FFFFFF" />
+        </shape>
+    </item>
+    <!-- Layer 3: Luminous prismatic rim -->
+    <item>
+        <shape android:shape="rectangle">
+            <corners android:radius="26dp" />
+            <solid android:color="#00000000" />
+            <stroke android:width="1dp" android:color="@color/native_cinema_sheet_rim" />
+        </shape>
+    </item>
+</layer-list>

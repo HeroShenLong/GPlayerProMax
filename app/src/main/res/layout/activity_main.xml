@@ -1,0 +1,528 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/mainRoot"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/bg_native_atmosphere"
+    android:clipChildren="true"
+    android:clipToPadding="false"
+    android:fitsSystemWindows="false">
+
+    <!-- Full-screen edge-to-edge poster wall; strictly clipped to screen bounds to eliminate scroll flicker -->
+    <FrameLayout
+        android:id="@+id/videoListArea"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:clipChildren="true"
+        android:clipToPadding="false">
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/videoRecycler"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:clipChildren="true"
+            android:clipToPadding="false"
+            android:overScrollMode="ifContentScrolls" />
+    </FrameLayout>
+
+    <!-- Collapsing Top Chrome: natural wrap_content LinearLayout with mutable scrolled backdrop drawable -->
+    <LinearLayout
+        android:id="@+id/homeTopChrome"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_gravity="top"
+        android:elevation="4dp"
+        android:orientation="vertical"
+        android:paddingBottom="6dp">
+
+            <!-- Clean Flagship Header Row (Zero Overflow on 400dp Xiaomi 17 Pro Max) -->
+            <LinearLayout
+                android:id="@+id/homeHeaderRow"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <com.gaorfan.gplayerpromax.NativeBrandMarkView
+                    android:id="@+id/brandIcon"
+                    android:layout_width="34dp"
+                    android:layout_height="34dp"
+                    android:contentDescription="@null"
+                    android:scaleType="centerCrop"
+                    android:src="@drawable/brand_v5_header" />
+
+                <TextView
+                    android:id="@+id/appTitleText"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="9dp"
+                    android:layout_marginEnd="8dp"
+                    android:layout_weight="1"
+                    android:ellipsize="end"
+                    android:fontFamily="sans-serif-medium"
+                    android:maxLines="1"
+                    android:text="@string/app_name"
+                    android:textColor="@color/text_primary"
+                    android:textSize="17sp" />
+
+                <ImageButton
+                    android:id="@+id/historyButton"
+                    android:layout_width="38dp"
+                    android:layout_height="38dp"
+                    android:layout_marginEnd="6dp"
+                    android:background="@drawable/bg_native_circle"
+                    android:contentDescription="播放记录"
+                    android:foreground="?android:attr/selectableItemBackgroundBorderless"
+                    android:scaleType="center"
+                    android:src="@drawable/ic_v5_history"
+                    android:tint="@color/native_ink" />
+
+                <ImageButton
+                    android:id="@+id/themeToggleButton"
+                    android:layout_width="38dp"
+                    android:layout_height="38dp"
+                    android:layout_marginEnd="6dp"
+                    android:background="@drawable/bg_native_circle"
+                    android:contentDescription="切换主题"
+                    android:foreground="?android:attr/selectableItemBackgroundBorderless"
+                    android:scaleType="center"
+                    android:src="@drawable/ic_v5_theme"
+                    android:tint="@color/native_amber_text" />
+
+                <ImageButton
+                    android:id="@+id/libraryMenuButton"
+                    android:layout_width="38dp"
+                    android:layout_height="38dp"
+                    android:layout_marginEnd="6dp"
+                    android:background="@drawable/bg_native_circle"
+                    android:contentDescription="视频库更多操作"
+                    android:foreground="?android:attr/selectableItemBackgroundBorderless"
+                    android:scaleType="center"
+                    android:src="@drawable/ic_more"
+                    android:tint="@color/native_ink" />
+
+                <TextView
+                    android:id="@+id/settingsButton"
+                    android:layout_width="38dp"
+                    android:layout_height="38dp"
+                    android:background="@drawable/bg_native_circle"
+                    android:contentDescription="设置"
+                    android:drawableTop="@drawable/ic_native_settings"
+                    android:drawableTint="@color/native_ink"
+                    android:foreground="?android:attr/selectableItemBackgroundBorderless"
+                    android:gravity="center"
+                    android:paddingTop="9dp"
+                    android:paddingBottom="9dp"
+                    android:textColor="@color/text_primary"
+                    android:textSize="13sp"
+                    android:textStyle="bold" />
+            </LinearLayout>
+
+            <!-- Glass Search Bar -->
+            <LinearLayout
+                android:id="@+id/libraryNavigation"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:orientation="vertical">
+
+                <LinearLayout
+                    android:id="@+id/searchCapsuleRow"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:background="@drawable/bg_native_capsule"
+                    android:gravity="center_vertical"
+                    android:minHeight="40dp"
+                    android:orientation="horizontal">
+
+                    <EditText
+                        android:id="@+id/searchBox"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:background="@android:color/transparent"
+                        android:drawableStart="@drawable/ic_search"
+                        android:drawablePadding="9dp"
+                        android:drawableTint="@color/native_ink_secondary"
+                        android:hint="搜索视频 / 相册 / 文件夹"
+                        android:imeOptions="actionSearch"
+                        android:inputType="text"
+                        android:maxLines="1"
+                        android:minHeight="40dp"
+                        android:paddingStart="13dp"
+                        android:paddingEnd="8dp"
+                        android:textColor="@color/text_primary"
+                        android:textColorHint="@color/text_secondary"
+                        android:textSize="13.5sp" />
+
+                    <ImageButton
+                        android:id="@+id/searchClearButton"
+                        android:layout_width="36dp"
+                        android:layout_height="36dp"
+                        android:background="?android:attr/selectableItemBackgroundBorderless"
+                        android:contentDescription="清除搜索"
+                        android:padding="8dp"
+                        android:src="@drawable/ic_settings_clear"
+                        android:tint="@color/native_ink_secondary"
+                        android:visibility="gone" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/nativeScanNotice"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:accessibilityLiveRegion="polite"
+                android:background="@drawable/bg_status_card"
+                android:paddingHorizontal="14dp"
+                android:paddingVertical="7dp"
+                android:textColor="@color/native_ink_secondary"
+                android:textSize="@dimen/native_caption"
+                android:visibility="gone" />
+
+            <TextView
+                android:id="@+id/statusText"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:accessibilityLiveRegion="polite"
+                android:background="@drawable/bg_status_card"
+                android:paddingStart="14dp"
+                android:paddingTop="8dp"
+                android:paddingEnd="14dp"
+                android:paddingBottom="8dp"
+                android:text="首次使用请允许读取视频权限。"
+                android:textColor="@color/text_secondary"
+                android:textSize="13sp"
+                android:visibility="gone" />
+
+            <!-- Unified Single-Row Section Bar: Title + Count | Back + Grid Icon + Sort Pill -->
+            <LinearLayout
+                android:id="@+id/sectionHeaderRow"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <com.gaorfan.gplayerpromax.TitleCountLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1">
+
+                    <TextView
+                        android:id="@+id/sectionTitleText"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:ellipsize="end"
+                        android:maxLines="1"
+                        android:singleLine="true"
+                        android:text="相册文件夹"
+                        android:textColor="@color/text_primary"
+                        android:textSize="23sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:id="@+id/sectionCountText"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:fontFamily="sans-serif-medium"
+                        android:fontFeatureSettings="tnum"
+                        android:maxLines="1"
+                        android:singleLine="true"
+                        android:textColor="@color/native_ink_secondary"
+                        android:textSize="12.5sp"
+                        android:visibility="gone" />
+                </com.gaorfan.gplayerpromax.TitleCountLayout>
+
+                <TextView
+                    android:id="@+id/backToAlbumsButton"
+                    android:layout_width="wrap_content"
+                    android:layout_height="34dp"
+                    android:layout_marginEnd="6dp"
+                    android:background="@drawable/bg_native_capsule"
+                    android:fontFamily="sans-serif-medium"
+                    android:gravity="center"
+                    android:paddingStart="11dp"
+                    android:paddingEnd="11dp"
+                    android:text="返回"
+                    android:textColor="@color/text_primary"
+                    android:textSize="12sp"
+                    android:visibility="gone" />
+
+                <ImageButton
+                    android:id="@+id/viewModeToggleButton"
+                    android:layout_width="34dp"
+                    android:layout_height="34dp"
+                    android:layout_marginEnd="6dp"
+                    android:background="@drawable/bg_native_circle"
+                    android:contentDescription="切换列表或宫格列数"
+                    android:foreground="?android:attr/selectableItemBackgroundBorderless"
+                    android:scaleType="center"
+                    android:src="@drawable/ic_v5_grid"
+                    android:tint="@color/native_ink" />
+
+                <TextView
+                    android:id="@+id/sortHintText"
+                    android:layout_width="wrap_content"
+                    android:layout_height="34dp"
+                    android:background="@drawable/bg_native_capsule"
+                    android:ellipsize="end"
+                    android:fontFamily="sans-serif-medium"
+                    android:gravity="center"
+                    android:maxLines="1"
+                    android:paddingStart="11dp"
+                    android:paddingEnd="11dp"
+                    android:text="排序 · 最近"
+                    android:textColor="@color/text_secondary"
+                    android:textSize="11.5sp" />
+            </LinearLayout>
+
+            <!-- Optional Continue Watching Card (OFF by default; toggleable in Settings) -->
+            <LinearLayout
+                android:id="@+id/continueWatchingCard"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="7dp"
+                android:background="@drawable/bg_v6_edge_card"
+                android:foreground="@drawable/bg_native_tab_press"
+                android:gravity="center_vertical"
+                android:minHeight="66dp"
+                android:orientation="horizontal"
+                android:paddingStart="8dp"
+                android:paddingTop="6dp"
+                android:paddingEnd="12dp"
+                android:paddingBottom="6dp"
+                android:visibility="gone">
+
+                <FrameLayout
+                    android:layout_width="86dp"
+                    android:layout_height="48dp"
+                    android:layout_marginEnd="10dp"
+                    android:background="@drawable/bg_native_media_cover"
+                    android:clipToOutline="true">
+
+                    <ImageView
+                        android:id="@+id/continueWatchingThumb"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:importantForAccessibility="no"
+                        android:scaleType="centerCrop"
+                        android:src="@drawable/ic_native_placeholder" />
+
+                    <FrameLayout
+                        android:layout_width="22dp"
+                        android:layout_height="22dp"
+                        android:layout_gravity="center"
+                        android:background="@drawable/bg_v5_cinema_pill"
+                        android:padding="5dp">
+
+                        <ImageView
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:importantForAccessibility="no"
+                            android:src="@drawable/ic_play_small"
+                            android:tint="@color/native_playhead_dark" />
+                    </FrameLayout>
+                </FrameLayout>
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:id="@+id/continueWatchingTitle"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:ellipsize="end"
+                        android:fontFamily="sans-serif-medium"
+                        android:maxLines="1"
+                        android:textColor="@color/native_ink"
+                        android:textSize="13.5sp" />
+
+                    <TextView
+                        android:id="@+id/continueWatchingDetail"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="2dp"
+                        android:ellipsize="end"
+                        android:fontFeatureSettings="tnum"
+                        android:maxLines="1"
+                        android:textColor="@color/native_amber_text"
+                        android:textSize="11.5sp" />
+
+                    <ProgressBar
+                        android:id="@+id/continueWatchingProgress"
+                        style="?android:attr/progressBarStyleHorizontal"
+                        android:layout_width="match_parent"
+                        android:layout_height="3dp"
+                        android:layout_marginTop="5dp"
+                        android:importantForAccessibility="no"
+                        android:max="1000"
+                        android:maxHeight="3dp"
+                        android:minHeight="3dp"
+                        android:progressDrawable="@drawable/bg_continue_watching_progress" />
+                </LinearLayout>
+
+                <ImageView
+                    android:layout_width="16dp"
+                    android:layout_height="16dp"
+                    android:layout_marginStart="8dp"
+                    android:importantForAccessibility="no"
+                    android:src="@drawable/ic_chevron_right"
+                    android:tint="@color/native_ink_secondary" />
+            </LinearLayout>
+    </LinearLayout>
+
+    <!-- Subtle Status Bar Scrim when header scrolls off-screen -->
+    <View
+        android:id="@+id/statusBarScrim"
+        android:layout_width="match_parent"
+        android:layout_height="38dp"
+        android:layout_gravity="top"
+        android:alpha="0"
+        android:background="@drawable/bg_status_bar_scrim"
+        android:clickable="false"
+        android:elevation="5dp"
+        android:focusable="false"
+        android:importantForAccessibility="no" />
+
+    <include layout="@layout/settings_screen" />
+
+    <!-- Floating Glass Multi-Select Action Bar -->
+    <LinearLayout
+        android:id="@+id/multiSelectBar"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_gravity="bottom|center_horizontal"
+        android:layout_marginHorizontal="14dp"
+        android:layout_marginBottom="86dp"
+        android:background="@drawable/bg_v5_multiselect_bar"
+        android:elevation="14dp"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingHorizontal="12dp"
+        android:paddingVertical="10dp"
+        android:visibility="gone">
+
+        <TextView
+            android:id="@+id/multiSelectCount"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:fontFamily="sans-serif-medium"
+            android:fontFeatureSettings="tnum"
+            android:text="已选 0"
+            android:textColor="@color/native_playhead_dark"
+            android:textSize="13sp" />
+
+        <TextView
+            android:id="@+id/multiSelectAllBtn"
+            android:layout_width="wrap_content"
+            android:layout_height="34dp"
+            android:background="@drawable/bg_cinema_action"
+            android:gravity="center"
+            android:paddingHorizontal="9dp"
+            android:text="全选"
+            android:textColor="@color/native_cinema_ink"
+            android:textSize="12sp" />
+
+        <TextView
+            android:id="@+id/multiSelectFavBtn"
+            android:layout_width="wrap_content"
+            android:layout_height="34dp"
+            android:background="@drawable/bg_cinema_action"
+            android:gravity="center"
+            android:paddingHorizontal="9dp"
+            android:text="收藏"
+            android:textColor="@color/native_cinema_ink"
+            android:textSize="12sp" />
+
+        <TextView
+            android:id="@+id/multiSelectShareBtn"
+            android:layout_width="wrap_content"
+            android:layout_height="34dp"
+            android:background="@drawable/bg_cinema_action"
+            android:gravity="center"
+            android:paddingHorizontal="9dp"
+            android:text="分享"
+            android:textColor="@color/native_cinema_ink"
+            android:textSize="12sp" />
+
+        <TextView
+            android:id="@+id/multiSelectDeleteBtn"
+            android:layout_width="wrap_content"
+            android:layout_height="34dp"
+            android:background="@drawable/bg_cinema_action"
+            android:gravity="center"
+            android:paddingHorizontal="9dp"
+            android:text="删除"
+            android:textColor="@color/native_cinema_error"
+            android:textSize="12sp" />
+
+        <ImageButton
+            android:id="@+id/multiSelectCloseBtn"
+            android:layout_width="34dp"
+            android:layout_height="34dp"
+            android:background="@drawable/bg_cinema_action"
+            android:contentDescription="退出多选"
+            android:scaleType="center"
+            android:src="@drawable/ic_native_close"
+            android:tint="@color/native_cinema_secondary" />
+    </LinearLayout>
+
+    <!-- Subtle Bottom Scrim behind floating Liquid Glass Dock so scrolling card labels stay calm -->
+    <View
+        android:id="@+id/bottomDockScrim"
+        android:layout_width="match_parent"
+        android:layout_height="84dp"
+        android:layout_gravity="bottom"
+        android:background="@drawable/bg_bottom_dock_scrim"
+        android:clickable="false"
+        android:focusable="false"
+        android:importantForAccessibility="no" />
+
+    <!-- Symmetrically Centered Bottom Liquid Glass 5-Tab Floating Dock -->
+    <com.gaorfan.gplayerpromax.NativeGlassNavigation
+        android:id="@+id/nativeBottomNavigation"
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/native_nav_height"
+        android:layout_gravity="bottom|start"
+        android:layout_marginBottom="@dimen/native_panel_margin"
+        android:orientation="horizontal"
+        android:padding="@dimen/native_nav_inset">
+
+        <TextView
+            android:id="@+id/albumButton"
+            style="@style/HomeTab"
+            android:drawableTop="@drawable/ic_native_albums"
+            android:text="相册" />
+
+        <TextView
+            android:id="@+id/allVideosButton"
+            style="@style/HomeTab"
+            android:drawableTop="@drawable/ic_native_videos"
+            android:text="视频" />
+
+        <TextView
+            android:id="@+id/folderButton"
+            style="@style/HomeTab"
+            android:drawableTop="@drawable/ic_native_folder"
+            android:text="文件夹" />
+
+        <TextView
+            android:id="@+id/networkButton"
+            style="@style/HomeTab"
+            android:drawableTop="@drawable/ic_native_computer"
+            android:text="电脑视频" />
+
+        <TextView
+            android:id="@+id/favoritesButton"
+            style="@style/HomeTab"
+            android:drawableTop="@drawable/ic_native_favorite"
+            android:text="收藏" />
+    </com.gaorfan.gplayerpromax.NativeGlassNavigation>
+</FrameLayout>

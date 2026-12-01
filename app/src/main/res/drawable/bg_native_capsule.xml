@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Translucent frosted base -->
+    <item>
+        <shape android:shape="rectangle">
+            <corners android:radius="@dimen/native_capsule_radius" />
+            <gradient
+                android:angle="270"
+                android:startColor="@color/native_glass_top"
+                android:endColor="@color/native_glass_fallback" />
+            <stroke
+                android:width="1dp"
+                android:color="@color/native_glass_edge" />
+        </shape>
+    </item>
+    <!-- Upper specular meniscus highlight -->
+    <item android:top="1dp" android:left="1dp" android:right="1dp" android:bottom="14dp">
+        <shape android:shape="rectangle">
+            <corners android:radius="@dimen/native_capsule_radius" />
+            <gradient
+                android:angle="270"
+                android:startColor="@color/native_liquid_sheen_top"
+                android:endColor="#00FFFFFF" />
+        </shape>
+    </item>
+</layer-list>

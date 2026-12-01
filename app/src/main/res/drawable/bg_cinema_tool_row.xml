@@ -1,0 +1,18 @@
+<ripple xmlns:android="http://schemas.android.com/apk/res/android" android:color="@color/native_cinema_pressed">
+    <item>
+        <selector>
+            <item android:state_selected="true">
+                <shape><corners android:radius="@dimen/native_cinema_tool_radius" />
+                    <solid android:color="@color/native_cinema_selected" /></shape>
+            </item>
+            <item>
+                <shape><corners android:radius="@dimen/native_cinema_tool_radius" />
+                    <solid android:color="@android:color/transparent" /></shape>
+            </item>
+        </selector>
+    </item>
+    <item android:id="@android:id/mask">
+        <shape><corners android:radius="@dimen/native_cinema_tool_radius" />
+            <solid android:color="@android:color/white" /></shape>
+    </item>
+</ripple>

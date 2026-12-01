@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- GPlayer Pro Max V5.0 · Native Warm-Light Glass Palette -->
+    <color name="native_canvas">#F6F6F4</color>
+    <color name="native_well">#EBEBE7</color>
+    <color name="native_hairline">#DCDCD7</color>
+    <color name="native_ink">#111114</color>
+    <color name="native_ink_secondary">#6A6A72</color>
+    <color name="native_ink_quiet">#AEAEB6</color>
+    <color name="native_amber">#C2821E</color>
+    <color name="native_amber_text">#8B590F</color>
+    <color name="native_amber_soft">#22C2821E</color>
+    <color name="native_glow">#F3CA7A</color>
+    <color name="native_mist">#D9E4EC</color>
+    <color name="native_mist_start">#E6D9E4EC</color>
+    <color name="native_mist_end">#00D9E4EC</color>
+    <color name="native_glow_start">#60F3CA7A</color>
+    <color name="native_glow_end">#00F3CA7A</color>
+    <color name="native_glass">#BAFFFFFF</color>
+    <color name="native_glass_fallback">#B8F2F4FA</color>
+    <color name="native_glass_top">#D8FFFFFF</color>
+    <color name="native_glass_edge">#FFFFFFFF</color>
+    <color name="native_glass_edge_bottom">#A4C5CCD8</color>
+    <color name="native_card_stroke">#22111114</color>
+    <color name="native_sheet_top">#E6FFFFFF</color>
+    <color name="native_sheet_bottom">#DCF2F4F8</color>
+    <color name="native_switch_thumb">#FFFFFFFF</color>
+    <color name="native_shadow">#16111114</color>
+    <color name="native_ripple">#18111114</color>
+    <color name="native_error">#BA3222</color>
+    <color name="native_success">#2F855A</color>
+    <color name="native_badge_4k">#F5B84B</color>
+    <color name="native_badge_hd">#E4ECF7</color>
+    <color name="native_card_overlay_scrim">#A8090B10</color>
+    <color name="native_chip_active_bg">#28C2821E</color>
+    <color name="native_chip_active_stroke">#6EC2821E</color>
+    <color name="native_header_scrolled_bg">#E6F6F6F4</color>
+    <color name="native_statusbar_scrim_top">#E4F6F6F4</color>
+    <color name="native_dock_scrim_bottom">#34FAF9F6</color>
+
+    <!-- V6.3 Unified Liquid Glass Secondary UI Tokens (Light) -->
+    <color name="native_bento_surface">#D6FFFFFF</color>
+    <color name="native_bento_tile">#CCECEEF4</color>
+    <color name="native_bento_tile_active">#2AC2821E</color>
+    <color name="native_bento_tile_active_stroke">#7EC2821E</color>
+    <color name="native_bento_danger_bg">#1ABA3222</color>
+    <color name="native_bento_danger_stroke">#4ABA3222</color>
+    <color name="native_value_pill_bg">#D4E8EAF0</color>
+    <color name="native_liquid_sheen_top">#78FFFFFF</color>
+    <color name="native_liquid_sheen_mid">#18FFFFFF</color>
+    <color name="native_cinema_bento_group">#BA171E2E</color>
+    <color name="native_cinema_bento_tile">#C6212A3E</color>
+    <color name="native_cinema_bento_rim">#38FFFFFF</color>
+    <color name="native_cinema_value_pill">#32FFFFFF</color>
+
+    <!-- Cinema Dark Player Tokens (shared across Light & Dark library modes) -->
+    <color name="native_playhead_dark">#F3B954</color>
+    <color name="native_playhead_glow">#55F3B954</color>
+    <color name="native_cinema_sheet_top">#CC1E263A</color>
+    <color name="native_cinema_sheet_bottom">#DC0C101B</color>
+    <color name="native_cinema_sheet_rim">#54FFFFFF</color>
+    <color name="native_cinema_ink">#F7F8FC</color>
+    <color name="native_cinema_secondary">#A8ADBC</color>
+    <color name="native_cinema_well">#2E323E</color>
+    <color name="native_cinema_pressed">#28FFFFFF</color>
+    <color name="native_cinema_selected">#33F3B954</color>
+    <color name="native_cinema_error">#FF9E8A</color>
+    <color name="native_cinema_hud_bg">#BA121724</color>
+    <color name="native_cinema_hud_rim">#4AFFFFFF</color>
+    <color name="native_icon_background">#0C0E14</color>
+
+    <dimen name="native_page_margin">16dp</dimen>
+    <dimen name="native_panel_margin">20dp</dimen>
+    <dimen name="native_panel_spacing">14dp</dimen>
+    <dimen name="native_panel_padding">18dp</dimen>
+    <dimen name="native_ribbon_radius">8dp</dimen>
+    <dimen name="native_tile_radius">22dp</dimen>
+    <!-- Concentric cover: 22dp tile radius minus 7dp inset = 15dp. -->
+    <dimen name="native_media_tile_inset">7dp</dimen>
+    <dimen name="native_media_cover_radius">15dp</dimen>
+    <dimen name="native_media_caption_gap">7dp</dimen>
+    <dimen name="native_panel_radius">26dp</dimen>
+    <dimen name="native_sheet_radius">28dp</dimen>
+    <dimen name="native_cinema_tool_radius">14dp</dimen>
+    <dimen name="native_capsule_radius">999dp</dimen>
+    <dimen name="native_toolbar_action">42dp</dimen>
+    <dimen name="native_nav_height">64dp</dimen>
+    <dimen name="native_nav_inset">5dp</dimen>
+    <dimen name="native_nav_content_padding">106dp</dimen>
+    <dimen name="native_nav_max_width">560dp</dimen>
+    <dimen name="native_row_height">54dp</dimen>
+    <dimen name="native_row_detail_height">66dp</dimen>
+    <dimen name="native_hairline_width">0.75dp</dimen>
+    <dimen name="native_blur_radius">24dp</dimen>
+    <dimen name="native_atmosphere_height">350dp</dimen>
+    <dimen name="native_atmosphere_glow_y">82dp</dimen>
+    <dimen name="native_atmosphere_glow_radius">270dp</dimen>
+    <dimen name="native_page_title">32sp</dimen>
+    <dimen name="native_panel_title">17sp</dimen>
+    <dimen name="native_caption">13sp</dimen>
+    <dimen name="native_tab_label">10sp</dimen>
+    <integer name="native_nav_selection_ms">340</integer>
+</resources>

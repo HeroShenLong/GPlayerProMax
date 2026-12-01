@@ -1,0 +1,154 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/playbackToolSheet"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="@drawable/bg_cinema_tool_sheet"
+    android:gravity="center_horizontal"
+    android:orientation="vertical"
+    android:paddingStart="14dp"
+    android:paddingTop="10dp"
+    android:paddingEnd="14dp"
+    android:paddingBottom="14dp">
+
+    <!-- Full-header swipe-down dismiss zone -->
+    <LinearLayout
+        android:id="@+id/playbackToolDragZone"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_horizontal"
+        android:orientation="vertical">
+
+        <View
+            android:layout_width="36dp"
+            android:layout_height="4dp"
+            android:layout_marginBottom="10dp"
+            android:background="@drawable/bg_native_grabber"
+            android:importantForAccessibility="no" />
+
+        <LinearLayout
+            android:id="@+id/playbackToolHeader"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:minHeight="44dp"
+            android:orientation="horizontal">
+
+            <ImageButton
+                android:id="@+id/playbackToolBack"
+                android:layout_width="36dp"
+                android:layout_height="36dp"
+                android:layout_marginEnd="8dp"
+                android:background="@drawable/bg_cinema_tool_close"
+                android:contentDescription="返回播放控制中心"
+                android:scaleType="center"
+                android:src="@drawable/ic_back"
+                android:tint="@color/native_cinema_ink"
+                android:visibility="gone" />
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:orientation="vertical"
+                android:paddingStart="4dp"
+                android:paddingEnd="8dp">
+
+                <TextView
+                    android:id="@+id/playbackToolTitle"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:ellipsize="end"
+                    android:fontFamily="sans-serif-medium"
+                    android:maxLines="1"
+                    android:text="播放控制中心"
+                    android:textColor="@color/native_cinema_ink"
+                    android:textSize="18.5sp" />
+
+                <TextView
+                    android:id="@+id/playbackToolSubtitle"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="2dp"
+                    android:ellipsize="end"
+                    android:maxLines="2"
+                    android:textColor="@color/native_cinema_secondary"
+                    android:textSize="12sp"
+                    android:visibility="gone" />
+            </LinearLayout>
+
+            <ImageButton
+                android:id="@+id/playbackToolClose"
+                android:layout_width="36dp"
+                android:layout_height="36dp"
+                android:background="@drawable/bg_cinema_tool_close"
+                android:contentDescription="关闭播放控制中心"
+                android:scaleType="center"
+                android:src="@drawable/ic_native_close"
+                android:tint="@color/native_cinema_ink" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <com.gaorfan.gplayerpromax.PlaybackToolList
+        android:id="@+id/playbackToolList"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="10dp"
+        android:clipToPadding="false"
+        android:overScrollMode="ifContentScrolls"
+        android:scrollbars="none" />
+
+    <ScrollView
+        android:id="@+id/playbackToolForm"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="10dp"
+        android:fillViewport="false"
+        android:visibility="gone">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingHorizontal="2dp"
+            android:paddingBottom="4dp">
+
+            <EditText
+                android:id="@+id/playbackToolInput"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@drawable/bg_cinema_bento_group"
+                android:fontFeatureSettings="tnum"
+                android:imeOptions="actionDone"
+                android:inputType="text"
+                android:minHeight="48dp"
+                android:paddingHorizontal="16dp"
+                android:selectAllOnFocus="true"
+                android:singleLine="true"
+                android:textColor="@color/native_cinema_ink"
+                android:textColorHint="@color/native_cinema_secondary"
+                android:textSize="15.5sp" />
+
+            <TextView
+                android:id="@+id/playbackToolError"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:accessibilityLiveRegion="polite"
+                android:textColor="@color/native_cinema_error"
+                android:textSize="12.5sp"
+                android:visibility="gone" />
+
+            <Button
+                android:id="@+id/playbackToolConfirm"
+                android:layout_width="match_parent"
+                android:layout_height="46dp"
+                android:layout_marginTop="12dp"
+                android:background="@drawable/bg_cinema_tool_confirm"
+                android:fontFamily="sans-serif-medium"
+                android:stateListAnimator="@null"
+                android:textColor="#111114"
+                android:textSize="15sp" />
+        </LinearLayout>
+    </ScrollView>
+</LinearLayout>
